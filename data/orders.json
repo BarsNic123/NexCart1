@@ -1,0 +1,31 @@
+[
+  {
+    "id": "NEX-ORD-1042",
+    "timestamp": "2026-08-20 16:45:12",
+    "customer_name": "Rahul Verma",
+    "customer_email": "rahul.v@gmail.com",
+    "customer_phone": "9876543210",
+    "shipping_address": "Flat 3A, Park Street Heights, Kolkata - 700016",
+    "payment_method": "Cash / UPI on Delivery",
+    "items": [
+      {
+        "id": "prod-1",
+        "name": "Apple MacBook Air M1 (2020)",
+        "price": 48999,
+        "quantity": 1,
+        "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80"
+      }
+    ],
+    "subtotal": 48999,
+    "shipping_fee": 0,
+    "discount": 0,
+    "total_amount": 48999,
+    "status": "Order Dispatched",
+    "timeline": [
+      {"status": "Order Placed", "time": "2026-08-20 16:45:12", "done": true},
+      {"status": "50+ Quality Certified", "time": "2026-08-21 09:30:00", "done": true},
+      {"status": "Order Dispatched", "time": "2026-08-21 14:00:00", "done": true},
+      {"status": "Delivered", "time": "Estimated 2026-08-22", "done": false}
+    ]
+  }
+]

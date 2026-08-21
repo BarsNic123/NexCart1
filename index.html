@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexcart - Sell & Buy Used Laptops in Kolkata | Instant Cash & Warranty</title>
+  <meta name="description" content="Sell your old laptop for instant cash or buy premium refurbished laptops with warranty in Kolkata & Pan-India. Free doorstep pickup, fast payment.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container">
+      🚀 <span class="highlight">Get Best Cash for Old Laptops & MacBooks</span> • 1 Year Warranty on Refurbished Devices • 📍 Free Doorstep Pickup in Kolkata & Pan-India
+    </div>
+  </div>
+
+  <!-- Main Header / Navigation -->
+  <header class="main-header">
+    <div class="container nav-container">
+      <a href="index.php" class="brand-logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+        NEXCART<span class="dot">.</span>
+      </a>
+
+      <!-- Global Live Search -->
+      <div class="header-search">
+        <div class="search-input-wrapper">
+          <span class="search-icon-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input type="text" id="global-search-input" placeholder="Search refurbished MacBooks, Dell XPS, ThinkPad...">
+        </div>
+        <div class="search-dropdown" id="global-search-dropdown"></div>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-menu">
+        <li><a href="index.php" class="nav-link active">Home</a></li>
+        <li><a href="shop.php" class="nav-link">Buy Refurbished</a></li>
+        <li><a href="sell.php" class="nav-link">Sell Laptop</a></li>
+        <li><a href="track.php" class="nav-link">Track Status</a></li>
+        <li><a href="contact.php" class="nav-link">Contact</a></li>
+        <li><a href="admin.php" class="nav-link" style="color:#0071e3;font-size:13px;">⚙️ Admin</a></li>
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <a href="sell.php" class="btn-sell-nav">
+          <span>⚡ Sell Device</span>
+        </a>
+        <button class="cart-toggle-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge">0</span>
+        </button>
+        <button class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Slider Section -->
+  <section class="hero-slider-section">
+    <div class="container">
+      <div class="nx-hero-slider">
+        <!-- Slide 1 -->
+        <div class="nx-slide active">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1400&auto=format&fit=crop&q=80" alt="Sell Old Laptop" class="nx-slide-bg">
+          <div class="nx-slide-content">
+            <div class="slide-tag">Instant Cash & Free Doorstep Pickup</div>
+            <h1>Sell Your Old Laptop or MacBook at Best Price</h1>
+            <p>Get an instant valuation quote in 60 seconds. Free doorstep inspection and immediate UPI / bank payment with complete data wipe guarantee.</p>
+            <div class="slide-actions">
+              <a href="#sell-calculator" class="btn-primary">Calculate Valuation Now</a>
+              <a href="shop.php" class="btn-secondary">Explore Refurbished Laptops</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="nx-slide">
+          <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=1400&auto=format&fit=crop&q=80" alt="Refurbished Laptops" class="nx-slide-bg">
+          <div class="nx-slide-content">
+            <div class="slide-tag">Certified Quality Check</div>
+            <h1>Premium Refurbished Laptops Up to 70% Off</h1>
+            <p>Every device passes 50+ rigorous quality checks. Backed by up to 1-Year comprehensive warranty, 7-day replacement, and free express shipping.</p>
+            <div class="slide-actions">
+              <a href="shop.php" class="btn-primary">Shop Refurbished Store</a>
+              <a href="sell.php" class="btn-secondary">Sell Old Device</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="nx-slide">
+          <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=1400&auto=format&fit=crop&q=80" alt="Gaming & MacBooks" class="nx-slide-bg">
+          <div class="nx-slide-content">
+            <div class="slide-tag">High Performance Gaming & Workstations</div>
+            <h1>MacBooks & Gaming Powerhouses Tested & Ready</h1>
+            <p>Lenovo Legion, Asus ROG, Dell XPS, and Apple Silicon MacBooks available at unbeatable startup prices.</p>
+            <div class="slide-actions">
+              <a href="shop.php?category=gaming" class="btn-primary">View Gaming Laptops</a>
+              <a href="shop.php?category=macbooks" class="btn-secondary">View MacBooks</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Dots -->
+        <div class="slider-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Services Grid -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Our Services</h2>
+          <p>Buy, sell, repair, and recycle tech devices with confidence</p>
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" onclick="location.href='sell.php'">
+          <div class="service-box">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <div class="service-title">Sell Laptop</div>
+        </div>
+
+        <div class="service-card" onclick="location.href='shop.php'">
+          <div class="service-box">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <div class="service-title">Buy Laptop</div>
+        </div>
+
+        <div class="service-card" onclick="location.href='sell.php?brand=Apple'">
+          <div class="service-box">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2">
+              <rect x="4" y="4" width="16" height="12" rx="2"></rect>
+              <path d="M2 18h20"></path>
+            </svg>
+          </div>
+          <div class="service-title">Sell MacBook</div>
+        </div>
+
+        <div class="service-card" onclick="location.href='shop.php?category=macbooks'">
+          <div class="service-box">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5V13h2v-2h-2V7.5L9.5 11H8v2h1.5l3.5 3.5z"></path>
+            </svg>
+          </div>
+          <div class="service-title">Buy MacBook</div>
+        </div>
+
+        <div class="service-card" onclick="location.href='sell.php?category=desktop'">
+          <div class="service-box">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2">
+              <rect x="2" y="2" width="20" height="14" rx="2"></rect>
+              <line x1="12" y1="16" x2="12" y2="20"></line>
+              <line x1="8" y1="20" x2="16" y2="20"></line>
+            </svg>
+          </div>
+          <div class="service-title">Sell iMac / Desktop</div>
+        </div>
+
+        <div class="service-card" onclick="location.href='shop.php?category=business'">
+          <div class="service-box">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div class="service-title">Business Tech</div>
+        </div>
+
+        <div class="service-card" onclick="location.href='contact.php?topic=recycle'">
+          <div class="service-box">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </div>
+          <div class="service-title">Recycle Devices</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Sell By Brand -->
+  <section class="container">
+    <div class="brands-quick-section">
+      <h3>⚡ Sell Now by Brand for Instant Payout</h3>
+      <div class="brands-grid">
+        <div class="brand-tile" onclick="selectBrandQuick('Apple')">
+          <div class="brand-name">Apple</div>
+          <div class="brand-desc">MacBook Air & Pro</div>
+        </div>
+        <div class="brand-tile" onclick="selectBrandQuick('Dell')">
+          <div class="brand-name">Dell</div>
+          <div class="brand-desc">XPS, Inspiron, Vostro</div>
+        </div>
+        <div class="brand-tile" onclick="selectBrandQuick('HP')">
+          <div class="brand-name">HP</div>
+          <div class="brand-desc">Pavilion, Envy, Omen</div>
+        </div>
+        <div class="brand-tile" onclick="selectBrandQuick('Lenovo')">
+          <div class="brand-name">Lenovo</div>
+          <div class="brand-desc">ThinkPad, Legion, IdeaPad</div>
+        </div>
+        <div class="brand-tile" onclick="selectBrandQuick('Asus')">
+          <div class="brand-name">Asus</div>
+          <div class="brand-desc">ROG, ZenBook, TUF</div>
+        </div>
+        <div class="brand-tile" onclick="selectBrandQuick('Acer')">
+          <div class="brand-name">Acer</div>
+          <div class="brand-desc">Nitro, Predator, Swift</div>
+        </div>
+        <div class="brand-tile" onclick="selectBrandQuick('MSI')">
+          <div class="brand-name">MSI</div>
+          <div class="brand-desc">Gaming & Creator</div>
+        </div>
+        <div class="brand-tile" onclick="selectBrandQuick('Other')">
+          <div class="brand-name">All Other</div>
+          <div class="brand-desc">Samsung, Mi & More</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 1: Interactive Valuation Engine & Pickup Scheduler -->
+  <section class="valuation-section" id="sell-calculator">
+    <div class="container">
+      <div class="section-header" style="text-align:center;display:block;margin-bottom:36px;">
+        <h2>Instant Device Valuation & Free Pickup</h2>
+        <p>Answer 3 simple questions to calculate your exact laptop value</p>
+      </div>
+
+      <div class="valuation-wrapper">
+        <!-- Wizard Card -->
+        <div class="valuation-card">
+          <div class="wizard-steps">
+            <div class="step-item active" id="step-ind-1">
+              <div class="step-circle">1</div>
+              <div class="step-label">Brand & Type</div>
+            </div>
+            <div class="step-item" id="step-ind-2">
+              <div class="step-circle">2</div>
+              <div class="step-label">Specs & Model</div>
+            </div>
+            <div class="step-item" id="step-ind-3">
+              <div class="step-circle">3</div>
+              <div class="step-label">Condition</div>
+            </div>
+            <div class="step-item" id="step-ind-4">
+              <div class="step-circle">4</div>
+              <div class="step-label">Book Pickup</div>
+            </div>
+          </div>
+
+          <form id="valuation-wizard">
+            <!-- Step 1: Brand Selection -->
+            <div class="wizard-step-pane" id="step-pane-1">
+              <div class="form-group">
+                <label>Select Laptop Brand</label>
+                <div class="options-grid">
+                  <button type="button" class="option-btn val-option selected" data-prop="brand" data-val="Apple">Apple</button>
+                  <button type="button" class="option-btn val-option" data-prop="brand" data-val="Dell">Dell</button>
+                  <button type="button" class="option-btn val-option" data-prop="brand" data-val="HP">HP</button>
+                  <button type="button" class="option-btn val-option" data-prop="brand" data-val="Lenovo">Lenovo</button>
+                  <button type="button" class="option-btn val-option" data-prop="brand" data-val="Asus">Asus</button>
+                  <button type="button" class="option-btn val-option" data-prop="brand" data-val="Acer">Acer</button>
+                </div>
+              </div>
+              <div style="text-align:right;margin-top:20px;">
+                <button type="button" class="btn-primary val-next-btn" data-next="2">Continue to Specs →</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Processor & Specs -->
+            <div class="wizard-step-pane" id="step-pane-2" style="display:none;">
+              <div class="form-group">
+                <label>Select Processor</label>
+                <div class="options-grid">
+                  <button type="button" class="option-btn val-option selected" data-prop="processor" data-val="Apple M1">Apple M1 / M2</button>
+                  <button type="button" class="option-btn val-option" data-prop="processor" data-val="Intel Core i7">Intel Core i7 / i9</button>
+                  <button type="button" class="option-btn val-option" data-prop="processor" data-val="Intel Core i5">Intel Core i5</button>
+                  <button type="button" class="option-btn val-option" data-prop="processor" data-val="AMD Ryzen 7">AMD Ryzen 7</button>
+                  <button type="button" class="option-btn val-option" data-prop="processor" data-val="AMD Ryzen 5">AMD Ryzen 5</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>RAM & Storage</label>
+                <div class="options-grid">
+                  <button type="button" class="option-btn val-option selected" data-prop="ram" data-val="8GB">8GB RAM</button>
+                  <button type="button" class="option-btn val-option" data-prop="ram" data-val="16GB">16GB RAM</button>
+                  <button type="button" class="option-btn val-option" data-prop="storage" data-val="256GB SSD">256GB SSD</button>
+                  <button type="button" class="option-btn val-option" data-prop="storage" data-val="512GB SSD">512GB SSD</button>
+                  <button type="button" class="option-btn val-option" data-prop="storage" data-val="1TB SSD">1TB SSD</button>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;margin-top:20px;">
+                <button type="button" class="btn-secondary val-prev-btn" data-prev="1" style="color:#0f172a;border-color:#cbd5e1;">← Back</button>
+                <button type="button" class="btn-primary val-next-btn" data-next="3">Continue to Condition →</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Physical Condition -->
+            <div class="wizard-step-pane" id="step-pane-3" style="display:none;">
+              <div class="form-group">
+                <label>Physical Body Condition</label>
+                <div class="options-grid">
+                  <button type="button" class="option-btn val-option selected" data-prop="condition" data-val="Flawless">Flawless (No scratches)</button>
+                  <button type="button" class="option-btn val-option" data-prop="condition" data-val="Good">Good (Minor signs)</button>
+                  <button type="button" class="option-btn val-option" data-prop="condition" data-val="Average">Average (Visible wear)</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Functional & Screen Status</label>
+                <div class="options-grid">
+                  <button type="button" class="option-btn val-option selected" data-prop="functional" data-val="Fully Functional">Fully Functional</button>
+                  <button type="button" class="option-btn val-option" data-prop="functional" data-val="Minor Defects">Minor Port/Key Issue</button>
+                  <button type="button" class="option-btn val-option" data-prop="functional" data-val="Screen/Battery Issue">Screen or Battery Issue</button>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;margin-top:20px;">
+                <button type="button" class="btn-secondary val-prev-btn" data-prev="2" style="color:#0f172a;border-color:#cbd5e1;">← Back</button>
+                <button type="button" class="btn-primary val-next-btn" data-next="4">View Valuation & Schedule →</button>
+              </div>
+            </div>
+
+            <!-- Step 4: Schedule Free Doorstep Pickup -->
+            <div class="wizard-step-pane" id="step-pane-4" style="display:none;">
+              <form id="pickup-booking-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="cust_name" class="form-control" placeholder="e.g. Sourav Roy" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Phone Number (for Pickup OTP) *</label>
+                    <input type="tel" id="cust_phone" class="form-control" placeholder="10-digit mobile" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" id="cust_city" class="form-control" value="Kolkata" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Preferred Pickup Date *</label>
+                    <input type="date" id="pickup_date" class="form-control" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Pickup Time Window</label>
+                  <select id="pickup_slot" class="form-control">
+                    <option value="10:00 AM - 01:00 PM">Morning (10:00 AM - 01:00 PM)</option>
+                    <option value="02:00 PM - 05:00 PM">Afternoon (02:00 PM - 05:00 PM)</option>
+                    <option value="05:00 PM - 08:00 PM">Evening (05:00 PM - 08:00 PM)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Complete Doorstep Pickup Address *</label>
+                  <textarea id="cust_address" class="form-control" placeholder="Apartment / Flat number, Street, Landmark, Pincode" required></textarea>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;">
+                  <button type="button" class="btn-secondary val-prev-btn" data-prev="3" style="color:#0f172a;border-color:#cbd5e1;">← Back</button>
+                  <button type="submit" id="btn-confirm-pickup" class="btn-primary" style="background:#16a34a;">
+                    Confirm Free Doorstep Pickup 🚀
+                  </button>
+                </div>
+              </form>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live Quote Display Sidebar -->
+        <div>
+          <div class="quote-display-box">
+            <div class="quote-price-label">Estimated Cash Valuation</div>
+            <div class="quote-amount" id="live-quote-amount">₹42,000</div>
+            <p id="quote-summary-text" style="font-size:13px;color:#94a3b8;margin-bottom:18px;">Apple (Apple M1, 8GB / 256GB SSD) - Flawless</p>
+            <div class="quote-perks">
+              <div class="quote-perk"><span>✓</span> 100% Free Pickup</div>
+              <div class="quote-perk"><span>✓</span> Instant UPI Payment</div>
+              <div class="quote-perk"><span>✓</span> Safe Data Wipe</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.06);padding:14px;border-radius:8px;font-size:12px;color:#cbd5e1;text-align:left;">
+              💡 <strong>Nexcart Guarantee:</strong> Our verified technician tests the laptop on spot. If the condition matches, get paid instantly before handing over the device!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Refurbished Showcase -->
+  <section class="store-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Certified Refurbished Laptops</h2>
+          <p>50+ Quality Checks • Up to 1-Year Nexcart Warranty • Instant Doorstep Delivery</p>
+        </div>
+        <a href="shop.php" class="view-all-link">Browse All Laptops →</a>
+      </div>
+
+      <div class="products-grid" id="homepage-products-grid">
+        <!-- Products populated via API / JS fallback -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-head">
+      <h3>Your Shopping Cart</h3>
+      <button class="close-cart-btn" id="close-cart-btn">✕</button>
+    </div>
+    <div class="cart-items-body" id="cart-items-body"></div>
+    <div class="cart-drawer-foot">
+      <div class="cart-subtotal-row">
+        <span>Subtotal:</span>
+        <span id="cart-drawer-subtotal">₹0</span>
+      </div>
+      <a href="cart.php" class="btn-primary" style="width:100%;justify-content:center;font-size:14px;">
+        Proceed to Checkout →
+      </a>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="closeModal('product-modal')">✕</button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Pickup Success Modal -->
+  <div class="modal-overlay" id="pickup-success-modal">
+    <div class="modal-box" id="pickup-success-details"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="nexcart-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand">
+          <h2>NEXCART</h2>
+          <p>Smart, transparent way to buy certified refurbished laptops and sell old devices for instant cash.</p>
+          <div style="font-size:13px;color:#cbd5e1;">
+            📍 Hub: Sector V, Salt Lake City, Kolkata, West Bengal - 700091<br>
+            📞 Support: +91 98301 12233 | ✉️ support@nexcart.in
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="sell.php">Sell Laptop</a></li>
+            <li><a href="shop.php">Buy Laptop</a></li>
+            <li><a href="sell.php?brand=Apple">Sell MacBook</a></li>
+            <li><a href="shop.php?category=macbooks">Buy MacBook</a></li>
+            <li><a href="contact.php?topic=recycle">Recycle Tech</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="shop.php?category=gaming">Gaming Laptops</a></li>
+            <li><a href="shop.php?category=business">Business Laptops</a></li>
+            <li><a href="sell.php">Instant Valuation</a></li>
+            <li><a href="track.php">Track Status</a></li>
+            <li><a href="admin.php">Admin Panel</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Help & Support</h4>
+          <ul>
+            <li><a href="contact.php">Contact Us</a></li>
+            <li><a href="track.php">Track Order / Pickup</a></li>
+            <li><a href="contact.php?topic=warranty">Warranty Policy</a></li>
+            <li><a href="contact.php?topic=terms">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">Get exclusive discount drops on refurbished MacBooks.</p>
+          <input type="email" placeholder="Your email address" style="width:100%;height:38px;border-radius:4px;border:1px solid #334155;background:#0f172a;color:#ffffff;padding:0 10px;font-size:12px;margin-bottom:8px;">
+          <button class="btn-primary" style="width:100%;padding:8px;font-size:12px;justify-content:center;" onclick="showToast('Subscribed to Nexcart drops!')">Subscribe</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Nexcart Technologies Pvt. Ltd. All rights reserved.</div>
+        <div style="display:flex;gap:16px;">
+          <a href="contact.php">Privacy Policy</a>
+          <a href="contact.php">Terms of Service</a>
+          <a href="contact.php">Security Guarantee</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/valuation.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/tracker.js"></script>
+  <script>
+    // Load products into homepage grid dynamically
+    document.addEventListener('DOMContentLoaded', async () => {
+      const grid = document.getElementById('homepage-products-grid');
+      if (grid) {
+        const prods = await loadProductsCache();
+        grid.innerHTML = prods.slice(0, 6).map(p => `
+          <div class="product-card">
+            <div class="product-badge-group">
+              <span class="badge-discount">${p.discount}</span>
+              <span class="badge-condition">${p.condition}</span>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="${p.image}" alt="${p.name}" loading="lazy">
+            </div>
+            <h3 class="product-title">${p.name}</h3>
+            <div class="product-specs">
+              <span class="spec-pill">${p.processor}</span>
+              <span class="spec-pill">${p.ram}</span>
+              <span class="spec-pill">${p.storage}</span>
+            </div>
+            <div class="product-rating">
+              ★ ${p.rating} <span style="color:#64748b;font-weight:normal;">(${p.reviews_count} reviews)</span>
+            </div>
+            <div class="product-pricing">
+              <div>
+                <span class="current-price">₹${p.price.toLocaleString('en-IN')}</span>
+                <span class="original-price">₹${p.original_price.toLocaleString('en-IN')}</span>
+              </div>
+              <span style="font-size:11px;color:#16a34a;font-weight:700;">Free Shipping</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn-add-cart" onclick="addToCart('${p.id}')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                </svg>
+                Add to Cart
+              </button>
+              <button class="btn-quick-view" onclick="openProductModal('${p.id}')" title="Quick View">
+                🔍
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>
