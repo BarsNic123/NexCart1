@@ -102,7 +102,7 @@ $pageTitle = "Track Order & Sell Pickup Status | Nexcart";
     <div class="cart-drawer-foot">
       <div class="cart-subtotal-row">
         <span>Subtotal:</span>
-        <span id="cart-drawer-subtotal">₹0</span>
+        <span id="cart-drawer-subtotal">₱0</span>
       </div>
       <a href="cart.php" class="btn-primary" style="width:100%;justify-content:center;font-size:14px;">Proceed to Checkout →</a>
     </div>

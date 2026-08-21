@@ -135,8 +135,8 @@ $selectedBrand = isset($_GET['brand']) ? $_GET['brand'] : 'all';
             </div>
             <div class="product-pricing">
               <div>
-                <span class="current-price">₹<?php echo number_format($p['price']); ?></span>
-                <span class="original-price">₹<?php echo number_format($p['original_price']); ?></span>
+                <span class="current-price">₱<?php echo number_format($p['price']); ?></span>
+                <span class="original-price">₱<?php echo number_format($p['original_price']); ?></span>
               </div>
               <span style="font-size:11px;color:#16a34a;font-weight:700;">Free Express Delivery</span>
             </div>
@@ -169,7 +169,7 @@ $selectedBrand = isset($_GET['brand']) ? $_GET['brand'] : 'all';
     <div class="cart-drawer-foot">
       <div class="cart-subtotal-row">
         <span>Subtotal:</span>
-        <span id="cart-drawer-subtotal">₹0</span>
+        <span id="cart-drawer-subtotal">₱0</span>
       </div>
       <a href="cart.php" class="btn-primary" style="width:100%;justify-content:center;font-size:14px;">Proceed to Checkout →</a>
     </div>
@@ -250,8 +250,8 @@ $selectedBrand = isset($_GET['brand']) ? $_GET['brand'] : 'all';
               </div>
               <div class="product-pricing">
                 <div>
-                  <span class="current-price">₹${p.price.toLocaleString('en-IN')}</span>
-                  <span class="original-price">₹${p.original_price.toLocaleString('en-IN')}</span>
+                  <span class="current-price">₱${p.price.toLocaleString('en-PH')}</span>
+                  <span class="original-price">₱${p.original_price.toLocaleString('en-PH')}</span>
                 </div>
                 <span style="font-size:11px;color:#16a34a;font-weight:700;">Free Express Delivery</span>
               </div>

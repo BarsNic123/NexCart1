@@ -127,7 +127,7 @@ function initLiveSearch() {
               <img src="${prod.image}" alt="${prod.name}">
               <div class="info">
                 <h4>${prod.name}</h4>
-                <p>₹${prod.price.toLocaleString('en-IN')} <span style="color:#64748b;font-weight:normal;font-size:11px;">(${prod.condition})</span></p>
+                <p>₱${prod.price.toLocaleString('en-PH')} <span style="color:#64748b;font-weight:normal;font-size:11px;">(${prod.condition})</span></p>
               </div>
             </div>
           `).join('');
@@ -208,8 +208,8 @@ async function openProductModal(productId) {
         </div>
 
         <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:20px;">
-          <span style="font-size:24px;font-weight:800;color:#0f172a;">₹${prod.price.toLocaleString('en-IN')}</span>
-          <span style="font-size:14px;color:#94a3b8;text-decoration:line-through;">₹${prod.original_price.toLocaleString('en-IN')}</span>
+          <span style="font-size:24px;font-weight:800;color:#0f172a;">₱${prod.price.toLocaleString('en-PH')}</span>
+          <span style="font-size:14px;color:#94a3b8;text-decoration:line-through;">₱${prod.original_price.toLocaleString('en-PH')}</span>
           <span style="color:#ef4444;font-weight:700;font-size:12px;">${prod.discount}</span>
         </div>
 

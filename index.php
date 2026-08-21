@@ -420,7 +420,7 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
         <div>
           <div class="quote-display-box">
             <div class="quote-price-label">Estimated Cash Valuation</div>
-            <div class="quote-amount" id="live-quote-amount">₹42,000</div>
+            <div class="quote-amount" id="live-quote-amount">₱42,000</div>
             <p id="quote-summary-text" style="font-size:13px;color:#94a3b8;margin-bottom:18px;">Apple (Apple M1, 8GB / 256GB SSD) - Flawless</p>
             <div class="quote-perks">
               <div class="quote-perk"><span>✓</span> 100% Free Pickup</div>
@@ -468,8 +468,8 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
             </div>
             <div class="product-pricing">
               <div>
-                <span class="current-price">₹<?php echo number_format($p['price']); ?></span>
-                <span class="original-price">₹<?php echo number_format($p['original_price']); ?></span>
+                <span class="current-price">₱<?php echo number_format($p['price']); ?></span>
+                <span class="original-price">₱<?php echo number_format($p['original_price']); ?></span>
               </div>
               <span style="font-size:11px;color:#16a34a;font-weight:700;">Free Shipping</span>
             </div>
@@ -594,7 +594,7 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
 
         <div class="test-card">
           <div class="test-rating">★★★★★</div>
-          <p class="test-text">"Bought a refurbished ThinkPad X1 Carbon for my startup coding work. The machine looks brand new, battery health is 96%, and saved over ₹60,000!"</p>
+          <p class="test-text">"Bought a refurbished ThinkPad X1 Carbon for my startup coding work. The machine looks brand new, battery health is 96%, and saved over ₱60,000!"</p>
           <div class="test-user">
             <div class="test-user-avatar">SR</div>
             <div>
@@ -744,7 +744,7 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
     <div class="cart-drawer-foot">
       <div class="cart-subtotal-row">
         <span>Subtotal:</span>
-        <span id="cart-drawer-subtotal">₹0</span>
+        <span id="cart-drawer-subtotal">₱0</span>
       </div>
       <a href="cart.php" class="btn-primary" style="width:100%;justify-content:center;font-size:14px;">
         Proceed to Checkout →

@@ -99,5 +99,5 @@ Open your browser at [http://localhost:8000](http://localhost:8000).
 
 - **Track Sample Pickup Ticket**: Enter `NEX-SELL-8921` on [track.php](track.php)
 - **Track Sample Store Order**: Enter `NEX-ORD-1042` on [track.php](track.php)
-- **Promo Code for Checkout**: Use `NEXCART1000` on the checkout page for ₹1,000 off!
+- **Promo Code for Checkout**: Use `NEXCART1000` on the checkout page for ₱1,000 off!
 - **Admin Panel**: Visit [admin.php](admin.php) to update ticket and order statuses in real-time.

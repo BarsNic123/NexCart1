@@ -42,13 +42,13 @@ $totalSellValuation = array_reduce($sellRequests, fn($sum, $s) => $sum + ($s['es
       <div class="admin-stat-card">
         <div style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;">Sell Pickup Requests</div>
         <div class="val"><?php echo count($sellRequests); ?></div>
-        <div style="font-size:12px;color:#64748b;margin-top:4px;">₹<?php echo number_format($totalSellValuation); ?> pipeline</div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px;">₱<?php echo number_format($totalSellValuation); ?> pipeline</div>
       </div>
 
       <div class="admin-stat-card">
         <div style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;">Store Orders</div>
         <div class="val"><?php echo count($orders); ?></div>
-        <div style="font-size:12px;color:#16a34a;margin-top:4px;font-weight:600;">₹<?php echo number_format($totalOrderRevenue); ?> total sales</div>
+        <div style="font-size:12px;color:#16a34a;margin-top:4px;font-weight:600;">₱<?php echo number_format($totalOrderRevenue); ?> total sales</div>
       </div>
 
       <div class="admin-stat-card">
@@ -101,7 +101,7 @@ $totalSellValuation = array_reduce($sellRequests, fn($sum, $s) => $sum + ($s['es
                     <div style="font-size:11px;color:#64748b;"><?php echo htmlspecialchars($s['processor'] . ' • ' . $s['ram_storage']); ?></div>
                     <div style="font-size:11px;color:#0284c7;"><?php echo htmlspecialchars($s['condition']); ?></div>
                   </td>
-                  <td style="font-weight:700;color:#16a34a;">₹<?php echo number_format($s['estimated_quote']); ?></td>
+                  <td style="font-weight:700;color:#16a34a;">₱<?php echo number_format($s['estimated_quote']); ?></td>
                   <td>
                     <div><?php echo htmlspecialchars($s['pickup_date']); ?></div>
                     <div style="font-size:11px;color:#64748b;"><?php echo htmlspecialchars($s['pickup_slot']); ?></div>
@@ -164,7 +164,7 @@ $totalSellValuation = array_reduce($sellRequests, fn($sum, $s) => $sum + ($s['es
                       <div style="font-size:12px;font-weight:600;"><?php echo htmlspecialchars($item['name']); ?> (x<?php echo $item['quantity'] ?? 1; ?>)</div>
                     <?php endforeach; ?>
                   </td>
-                  <td style="font-weight:700;color:#0071e3;">₹<?php echo number_format($o['total_amount']); ?></td>
+                  <td style="font-weight:700;color:#0071e3;">₱<?php echo number_format($o['total_amount']); ?></td>
                   <td style="font-size:12px;"><?php echo htmlspecialchars($o['payment_method']); ?></td>
                   <td style="max-width:200px;font-size:12px;"><?php echo htmlspecialchars($o['shipping_address']); ?></td>
                   <td>

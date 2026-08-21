@@ -230,7 +230,7 @@ $pageTitle = "Sell Old Laptop or MacBook for Instant Cash | Nexcart Kolkata";
         <div>
           <div class="quote-display-box">
             <div class="quote-price-label">Estimated Cash Valuation</div>
-            <div class="quote-amount" id="live-quote-amount">₹42,000</div>
+            <div class="quote-amount" id="live-quote-amount">₱42,000</div>
             <p id="quote-summary-text" style="font-size:13px;color:#94a3b8;margin-bottom:18px;">Apple (Apple M1, 8GB / 256GB SSD) - Flawless</p>
             <div class="quote-perks">
               <div class="quote-perk"><span>✓</span> 100% Free Doorstep Pickup</div>
@@ -254,7 +254,7 @@ $pageTitle = "Sell Old Laptop or MacBook for Instant Cash | Nexcart Kolkata";
     <div class="cart-drawer-foot">
       <div class="cart-subtotal-row">
         <span>Subtotal:</span>
-        <span id="cart-drawer-subtotal">₹0</span>
+        <span id="cart-drawer-subtotal">₱0</span>
       </div>
       <a href="cart.php" class="btn-primary" style="width:100%;justify-content:center;font-size:14px;">Proceed to Checkout →</a>
     </div>

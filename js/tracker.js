@@ -92,7 +92,7 @@ function renderOrderCard(order) {
         </div>
         <div style="text-align:right;">
           <div style="font-size:12px;color:#64748b;">Total Amount</div>
-          <div style="font-size:20px;font-weight:800;color:#0071e3;">₹${order.total_amount.toLocaleString('en-IN')}</div>
+          <div style="font-size:20px;font-weight:800;color:#0071e3;">₱${order.total_amount.toLocaleString('en-PH')}</div>
         </div>
       </div>
 
@@ -127,7 +127,7 @@ function renderSellCard(sell) {
         </div>
         <div style="text-align:right;">
           <div style="font-size:12px;color:#64748b;">Estimated Payout</div>
-          <div style="font-size:20px;font-weight:800;color:#16a34a;">₹${sell.estimated_quote.toLocaleString('en-IN')}</div>
+          <div style="font-size:20px;font-weight:800;color:#16a34a;">₱${sell.estimated_quote.toLocaleString('en-PH')}</div>
         </div>
       </div>
 

@@ -149,7 +149,7 @@ function recalculateQuote() {
   // Update DOM displays
   const quoteDisplay = document.getElementById('live-quote-amount');
   if (quoteDisplay) {
-    quoteDisplay.innerText = `₹${finalQuote.toLocaleString('en-IN')}`;
+    quoteDisplay.innerText = `₱${finalQuote.toLocaleString('en-PH')}`;
   }
 
   const quoteSummary = document.getElementById('quote-summary-text');
@@ -240,7 +240,7 @@ function showPickupConfirmation(data) {
         </div>
         <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
           <span style="color:#64748b;font-size:13px;">Estimated Payout:</span>
-          <span style="font-weight:800;color:#16a34a;font-size:16px;">₹${data.estimated_quote.toLocaleString('en-IN')}</span>
+          <span style="font-weight:800;color:#16a34a;font-size:16px;">₱${data.estimated_quote.toLocaleString('en-PH')}</span>
         </div>
         <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
           <span style="color:#64748b;font-size:13px;">Pickup Date & Time:</span>

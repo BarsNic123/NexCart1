@@ -180,11 +180,11 @@ $pageTitle = "Shopping Cart & Secure Checkout | Nexcart";
         <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Order Summary</h3>
         <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:14px;">
           <span style="color:#64748b;">Subtotal:</span>
-          <span id="summary-subtotal" style="font-weight:600;">₹0</span>
+          <span id="summary-subtotal" style="font-weight:600;">₱0</span>
         </div>
         <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:14px;">
           <span style="color:#64748b;">Promo Discount:</span>
-          <span id="summary-discount" style="font-weight:600;color:#16a34a;">-₹0</span>
+          <span id="summary-discount" style="font-weight:600;color:#16a34a;">-₱0</span>
         </div>
         <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:14px;">
           <span style="color:#64748b;">Doorstep Express Shipping:</span>
@@ -192,7 +192,7 @@ $pageTitle = "Shopping Cart & Secure Checkout | Nexcart";
         </div>
         <div style="display:flex;justify-content:space-between;padding:16px 0;font-size:18px;font-weight:800;color:#0f172a;">
           <span>Total Amount:</span>
-          <span id="summary-total" style="color:#0071e3;">₹0</span>
+          <span id="summary-total" style="color:#0071e3;">₱0</span>
         </div>
 
         <div style="background:#f8fafc;padding:16px;border-radius:8px;font-size:12px;color:#64748b;line-height:1.5;margin-top:16px;">

@@ -135,7 +135,7 @@ function renderCartDrawer() {
         </a>
       </div>
     `;
-    if (subtotalEl) subtotalEl.innerText = '₹0';
+    if (subtotalEl) subtotalEl.innerText = '₱0';
     return;
   }
 
@@ -148,7 +148,7 @@ function renderCartDrawer() {
         <img src="${item.image}" alt="${item.name}" class="cart-item-img">
         <div class="cart-item-details">
           <div class="cart-item-title">${item.name}</div>
-          <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+          <div class="cart-item-price">₱${item.price.toLocaleString('en-PH')}</div>
           <div class="qty-control">
             <button class="qty-btn" onclick="updateQuantity('${item.id}', -1)">-</button>
             <span style="font-size:13px;font-weight:600;min-width:20px;text-align:center;">${item.quantity || 1}</span>
@@ -163,7 +163,7 @@ function renderCartDrawer() {
   }).join('');
 
   if (subtotalEl) {
-    subtotalEl.innerText = `₹${subtotal.toLocaleString('en-IN')}`;
+    subtotalEl.innerText = `₱${subtotal.toLocaleString('en-PH')}`;
   }
 }
 
@@ -186,8 +186,8 @@ function renderCheckoutPage() {
         </td>
       </tr>
     `;
-    if (subtotalEl) subtotalEl.innerText = '₹0';
-    if (totalEl) totalEl.innerText = '₹0';
+    if (subtotalEl) subtotalEl.innerText = '₱0';
+    if (totalEl) totalEl.innerText = '₱0';
     return;
   }
 
@@ -204,7 +204,7 @@ function renderCheckoutPage() {
             <div style="font-size:11px;color:#64748b;">${item.warranty || '1 Year Nexcart Warranty'}</div>
           </div>
         </td>
-        <td>₹${item.price.toLocaleString('en-IN')}</td>
+        <td>₱${item.price.toLocaleString('en-PH')}</td>
         <td>
           <div class="qty-control" style="margin:0;">
             <button class="qty-btn" onclick="updateQuantity('${item.id}', -1)">-</button>
@@ -212,15 +212,15 @@ function renderCheckoutPage() {
             <button class="qty-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
           </div>
         </td>
-        <td style="font-weight:700;color:#0071e3;">₹${itemTotal.toLocaleString('en-IN')}</td>
+        <td style="font-weight:700;color:#0071e3;">₱${itemTotal.toLocaleString('en-PH')}</td>
       </tr>
     `;
   }).join('');
 
   const finalTotal = Math.max(0, subtotal - appliedDiscount);
-  if (subtotalEl) subtotalEl.innerText = `₹${subtotal.toLocaleString('en-IN')}`;
-  if (discountEl) discountEl.innerText = `-₹${appliedDiscount.toLocaleString('en-IN')}`;
-  if (totalEl) totalEl.innerText = `₹${finalTotal.toLocaleString('en-IN')}`;
+  if (subtotalEl) subtotalEl.innerText = `₱${subtotal.toLocaleString('en-PH')}`;
+  if (discountEl) discountEl.innerText = `-₱${appliedDiscount.toLocaleString('en-PH')}`;
+  if (totalEl) totalEl.innerText = `₱${finalTotal.toLocaleString('en-PH')}`;
 }
 
 function applyCoupon() {
@@ -230,7 +230,7 @@ function applyCoupon() {
 
   if (code === 'NEXCART1000' || code === 'FIRSTBUY') {
     appliedDiscount = 1000;
-    showToast('Promo code applied: ₹1,000 Discount!');
+    showToast('Promo code applied: ₱1,000 Discount!');
     renderCheckoutPage();
   } else {
     showToast('Invalid promo code. Try "NEXCART1000"', 'error');
@@ -315,7 +315,7 @@ function showOrderSuccessModal(data) {
         </div>
         <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
           <span style="color:#64748b;font-size:13px;">Total Amount:</span>
-          <span style="font-weight:800;color:#0f172a;font-size:16px;">₹${data.total_amount.toLocaleString('en-IN')}</span>
+          <span style="font-weight:800;color:#0f172a;font-size:16px;">₱${data.total_amount.toLocaleString('en-PH')}</span>
         </div>
         <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
           <span style="color:#64748b;font-size:13px;">Payment Method:</span>
