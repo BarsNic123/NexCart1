@@ -33,7 +33,8 @@ A complete frontend and lightweight PHP backend startup web application inspired
    - Interactive status updater for sell pickup tickets and store orders.
    - View contact messages and bulk corporate buyback inquiries.
 
-6. **Modern Design Matching Nexcart.in**:
+6. **Modern UI with Bootstrap 5 & Custom Nexcart Aesthetics**:
+   - Bootstrap 5.3 UI framework & Bootstrap Icons integration.
    - Dark tech hero banner with autoplaying slider.
    - Luxury brand strip with smooth hover animations.
    - Services grid and trust stats (50+ checks, 1-Year Warranty).
