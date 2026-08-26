@@ -1,31 +1,94 @@
 [
-  {
-    "id": "NEX-ORD-1042",
-    "timestamp": "2026-08-20 16:45:12",
-    "customer_name": "Rahul Verma",
-    "customer_email": "rahul.v@gmail.com",
-    "customer_phone": "9876543210",
-    "shipping_address": "Flat 3A, Park Street Heights, Kolkata - 700016",
-    "payment_method": "Cash / UPI on Delivery",
-    "items": [
-      {
-        "id": "prod-1",
-        "name": "Apple MacBook Air M1 (2020)",
-        "price": 48999,
-        "quantity": 1,
-        "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80"
-      }
-    ],
-    "subtotal": 48999,
-    "shipping_fee": 0,
-    "discount": 0,
-    "total_amount": 48999,
-    "status": "Order Dispatched",
-    "timeline": [
-      {"status": "Order Placed", "time": "2026-08-20 16:45:12", "done": true},
-      {"status": "50+ Quality Certified", "time": "2026-08-21 09:30:00", "done": true},
-      {"status": "Order Dispatched", "time": "2026-08-21 14:00:00", "done": true},
-      {"status": "Delivered", "time": "Estimated 2026-08-22", "done": false}
-    ]
-  }
+    {
+        "id": "NEX-ORD-7021",
+        "timestamp": "2026-08-26 19:35:44",
+        "customer_name": "Nicole Ann",
+        "customer_email": "nicolebaring111@gmail.com",
+        "customer_phone": "09231600981",
+        "shipping_address": "CYCLONE VILL PUROK MANGA 2 TAYUD LILOAN CEBU",
+        "payment_method": "Cash \/ UPI on Delivery",
+        "items": [
+            {
+                "id": "prod-2",
+                "name": "Dell XPS 13 9310 InfinityEdge",
+                "price": 54999,
+                "image": "https:\/\/images.unsplash.com\/photo-1593642632823-8f785ba67e45?w=600&auto=format&fit=crop&q=80",
+                "condition": "Like New (Grade A)",
+                "warranty": "1 Year Nexcart Warranty",
+                "quantity": 1
+            }
+        ],
+        "subtotal": 54999,
+        "shipping_fee": 0,
+        "discount": 0,
+        "total_amount": 54999,
+        "status": "Order Confirmed",
+        "timeline": [
+            {
+                "status": "Order Placed & Confirmed",
+                "time": "2026-08-26 19:35:44",
+                "done": true
+            },
+            {
+                "status": "50+ Point Quality Inspection",
+                "time": "In progress",
+                "done": true
+            },
+            {
+                "status": "Packaging & Dispatch",
+                "time": "Estimated in 24 hrs",
+                "done": false
+            },
+            {
+                "status": "Delivered to Doorstep",
+                "time": "Estimated 2-3 business days",
+                "done": false
+            }
+        ]
+    },
+    {
+        "id": "NEX-ORD-1042",
+        "timestamp": "2026-08-20 16:45:12",
+        "customer_name": "Rahul Verma",
+        "customer_email": "rahul.v@gmail.com",
+        "customer_phone": "9876543210",
+        "shipping_address": "Flat 3A, Park Street Heights, Kolkata - 700016",
+        "payment_method": "Cash \/ UPI on Delivery",
+        "items": [
+            {
+                "id": "prod-1",
+                "name": "Apple MacBook Air M1 (2020)",
+                "price": 48999,
+                "quantity": 1,
+                "image": "https:\/\/images.unsplash.com\/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80"
+            }
+        ],
+        "subtotal": 48999,
+        "shipping_fee": 0,
+        "discount": 0,
+        "total_amount": 48999,
+        "status": "Order Dispatched",
+        "timeline": [
+            {
+                "status": "Order Placed",
+                "time": "2026-08-20 16:45:12",
+                "done": true
+            },
+            {
+                "status": "50+ Quality Certified",
+                "time": "2026-08-21 09:30:00",
+                "done": true
+            },
+            {
+                "status": "Order Dispatched",
+                "time": "2026-08-21 14:00:00",
+                "done": true
+            },
+            {
+                "status": "Delivered",
+                "time": "Estimated 2026-08-22",
+                "done": false
+            }
+        ]
+    }
 ]

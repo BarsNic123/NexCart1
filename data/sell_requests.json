@@ -1,50 +1,102 @@
 [
-  {
-    "id": "NEX-SELL-8921",
-    "timestamp": "2026-08-20 14:32:10",
-    "brand": "Apple",
-    "model": "MacBook Air M1",
-    "processor": "Apple M1",
-    "ram_storage": "8GB / 256GB SSD",
-    "condition": "Good (Minor scratches)",
-    "functional_status": "Fully Functional",
-    "estimated_quote": 36500,
-    "customer_name": "Sourav Mukherjee",
-    "customer_phone": "9830112233",
-    "customer_city": "Kolkata",
-    "customer_address": "Salt Lake Sector V, Block EP & GP",
-    "pickup_date": "2026-08-22",
-    "pickup_slot": "10:00 AM - 01:00 PM",
-    "status": "Pickup Scheduled",
-    "timeline": [
-      {"status": "Request Received", "time": "2026-08-20 14:32:10", "done": true},
-      {"status": "Pickup Scheduled", "time": "2026-08-20 15:10:00", "done": true},
-      {"status": "Quality Inspection", "time": "Pending", "done": false},
-      {"status": "Instant Payment Dispatched", "time": "Pending", "done": false}
-    ]
-  },
-  {
-    "id": "NEX-SELL-8922",
-    "timestamp": "2026-08-21 11:15:40",
-    "brand": "Dell",
-    "model": "XPS 13",
-    "processor": "Intel Core i7 10th Gen",
-    "ram_storage": "16GB / 512GB SSD",
-    "condition": "Flawless / Like New",
-    "functional_status": "Fully Functional",
-    "estimated_quote": 42000,
-    "customer_name": "Priyanka Roy",
-    "customer_phone": "9831998877",
-    "customer_city": "Kolkata",
-    "customer_address": "Ballygunge Circular Road, Flat 4B",
-    "pickup_date": "2026-08-23",
-    "pickup_slot": "02:00 PM - 05:00 PM",
-    "status": "Payment Dispatched",
-    "timeline": [
-      {"status": "Request Received", "time": "2026-08-21 11:15:40", "done": true},
-      {"status": "Pickup Scheduled", "time": "2026-08-21 12:00:00", "done": true},
-      {"status": "Quality Inspection Passed", "time": "2026-08-21 15:30:00", "done": true},
-      {"status": "Instant Payment Dispatched", "time": "2026-08-21 16:00:00", "done": true}
-    ]
-  }
+    {
+        "id": "NEX-SELL-8921",
+        "timestamp": "2026-08-20 14:32:10",
+        "brand": "Apple",
+        "model": "MacBook Air M1",
+        "processor": "Apple M1",
+        "ram_storage": "8GB \/ 256GB SSD",
+        "condition": "Good (Minor scratches)",
+        "functional_status": "Fully Functional",
+        "estimated_quote": 36500,
+        "customer_name": "Sourav Mukherjee",
+        "customer_phone": "9830112233",
+        "customer_city": "Kolkata",
+        "customer_address": "Salt Lake Sector V, Block EP & GP",
+        "pickup_date": "2026-08-22",
+        "pickup_slot": "10:00 AM - 01:00 PM",
+        "status": "Pickup Scheduled",
+        "timeline": [
+            {
+                "status": "Request Received",
+                "time": "2026-08-20 14:32:10",
+                "done": true
+            },
+            {
+                "status": "Pickup Scheduled",
+                "time": "2026-08-20 15:10:00",
+                "done": true
+            },
+            {
+                "status": "Quality Inspection",
+                "time": "Pending",
+                "done": false
+            },
+            {
+                "status": "Instant Payment Dispatched",
+                "time": "Pending",
+                "done": false
+            },
+            {
+                "status": "Status changed to: Pickup Scheduled",
+                "time": "2026-08-26 19:36:24",
+                "done": true
+            }
+        ]
+    },
+    {
+        "id": "NEX-SELL-8922",
+        "timestamp": "2026-08-21 11:15:40",
+        "brand": "Dell",
+        "model": "XPS 13",
+        "processor": "Intel Core i7 10th Gen",
+        "ram_storage": "16GB \/ 512GB SSD",
+        "condition": "Flawless \/ Like New",
+        "functional_status": "Fully Functional",
+        "estimated_quote": 42000,
+        "customer_name": "Priyanka Roy",
+        "customer_phone": "9831998877",
+        "customer_city": "Kolkata",
+        "customer_address": "Ballygunge Circular Road, Flat 4B",
+        "pickup_date": "2026-08-23",
+        "pickup_slot": "02:00 PM - 05:00 PM",
+        "status": "Executive Dispatched",
+        "timeline": [
+            {
+                "status": "Request Received",
+                "time": "2026-08-21 11:15:40",
+                "done": true
+            },
+            {
+                "status": "Pickup Scheduled",
+                "time": "2026-08-21 12:00:00",
+                "done": true
+            },
+            {
+                "status": "Quality Inspection Passed",
+                "time": "2026-08-21 15:30:00",
+                "done": true
+            },
+            {
+                "status": "Instant Payment Dispatched",
+                "time": "2026-08-21 16:00:00",
+                "done": true
+            },
+            {
+                "status": "Status changed to: Executive Dispatched",
+                "time": "2026-08-26 19:36:39",
+                "done": true
+            },
+            {
+                "status": "Status changed to: Pickup Scheduled",
+                "time": "2026-08-26 19:36:44",
+                "done": true
+            },
+            {
+                "status": "Status changed to: Executive Dispatched",
+                "time": "2026-08-26 19:36:48",
+                "done": true
+            }
+        ]
+    }
 ]

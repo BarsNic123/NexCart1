@@ -1,4 +1,12 @@
 <?php
+session_start();
+
+// Security Check: Block unauthorized visitors / customers
+if (empty($_SESSION['nexcart_admin_logged_in']) || $_SESSION['nexcart_admin_logged_in'] !== true) {
+    header('Location: login.php?admin=1');
+    exit;
+}
+
 $pageTitle = "Nexcart Operations & Admin Panel";
 
 $sellFile = __DIR__ . '/data/sell_requests.json';
@@ -29,13 +37,17 @@ $totalSellValuation = array_reduce($sellRequests, fn($sum, $s) => $sum + ($s['es
 
   <!-- Admin Header -->
   <div class="admin-header">
-    <div class="container" style="display:flex;justify-content:space-between;align-items:center;">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
       <div>
-        <h1 style="font-size:22px;font-weight:800;">⚡ NEXCART Operations Dashboard</h1>
-        <div style="font-size:12px;color:#94a3b8;">Manage doorstep pickups, store orders, and customer inquiries</div>
+        <div class="d-flex align-items-center gap-2">
+          <h1 style="font-size:22px;font-weight:800;margin:0;">⚡ NEXCART Operations Dashboard</h1>
+          <span class="badge bg-success" style="font-size:11px;">Admin Logged In</span>
+        </div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Manage doorstep pickups, store orders, and customer inquiries</div>
       </div>
-      <div>
-        <a href="index.php" class="btn-secondary" style="font-size:13px;padding:8px 16px;">← Back to Website</a>
+      <div class="d-flex gap-2 align-items-center">
+        <a href="index.php" class="btn-secondary" style="font-size:13px;padding:8px 16px;">← View Website</a>
+        <a href="logout.php" class="btn btn-sm btn-outline-danger" style="font-size:13px;padding:6px 14px;">Sign Out 🚪</a>
       </div>
     </div>
   </div>

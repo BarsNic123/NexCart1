@@ -62,7 +62,7 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
         <li><a href="sell.php" class="nav-link">Sell Laptop</a></li>
         <li><a href="track.php" class="nav-link">Track Status</a></li>
         <li><a href="contact.php" class="nav-link">Contact</a></li>
-        <li><a href="admin.php" class="nav-link" style="color:#0071e3;font-size:13px;">⚙️ Admin</a></li>
+        <li><a href="login.php" class="nav-link">👤 Login</a></li>
       </ul>
 
       <!-- Action Buttons -->
@@ -800,7 +800,7 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
             <li><a href="shop.php?category=business">Business Laptops</a></li>
             <li><a href="sell.php">Instant Valuation</a></li>
             <li><a href="track.php">Track Status</a></li>
-            <li><a href="admin.php">Admin Panel</a></li>
+            <li><a href="login.php">My Account</a></li>
           </ul>
         </div>
 
@@ -828,6 +828,7 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
           <a href="contact.php">Privacy Policy</a>
           <a href="contact.php">Terms of Service</a>
           <a href="contact.php">Security Guarantee</a>
+          <a href="login.php?admin=1" style="color:#64748b;">Staff Portal</a>
         </div>
       </div>
     </div>

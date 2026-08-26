@@ -51,7 +51,7 @@ $pageTitle = "Sell Old Laptop or MacBook for Instant Cash | Nexcart Kolkata";
         <li><a href="sell.php" class="nav-link active">Sell Laptop</a></li>
         <li><a href="track.php" class="nav-link">Track Status</a></li>
         <li><a href="contact.php" class="nav-link">Contact</a></li>
-        <li><a href="admin.php" class="nav-link" style="color:#0071e3;font-size:13px;">⚙️ Admin</a></li>
+        <li><a href="login.php" class="nav-link">👤 Login</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -278,6 +278,7 @@ $pageTitle = "Sell Old Laptop or MacBook for Instant Cash | Nexcart Kolkata";
           <a href="shop.php">Buy Laptop</a>
           <a href="track.php">Track Ticket</a>
           <a href="contact.php">Contact</a>
+          <a href="login.php?admin=1" style="color:#64748b;">Staff Portal</a>
         </div>
       </div>
     </div>

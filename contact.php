@@ -43,7 +43,7 @@ $pageTitle = "Contact Us & Support | Nexcart Kolkata";
         <li><a href="sell.php" class="nav-link">Sell Laptop</a></li>
         <li><a href="track.php" class="nav-link">Track Status</a></li>
         <li><a href="contact.php" class="nav-link active">Contact</a></li>
-        <li><a href="admin.php" class="nav-link" style="color:#0071e3;font-size:13px;">⚙️ Admin</a></li>
+        <li><a href="login.php" class="nav-link">👤 Login</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -157,6 +157,7 @@ $pageTitle = "Contact Us & Support | Nexcart Kolkata";
           <a href="shop.php">Shop Laptops</a>
           <a href="sell.php">Sell Laptop</a>
           <a href="track.php">Track Status</a>
+          <a href="login.php?admin=1" style="color:#64748b;">Staff Portal</a>
         </div>
       </div>
     </div>
