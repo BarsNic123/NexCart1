@@ -118,6 +118,7 @@ if ($selectedBrand !== 'all') {
             <option value="Lenovo" <?php echo $selectedBrand === 'Lenovo' ? 'selected' : ''; ?>>Lenovo</option>
             <option value="Asus" <?php echo $selectedBrand === 'Asus' ? 'selected' : ''; ?>>Asus</option>
             <option value="Acer" <?php echo $selectedBrand === 'Acer' ? 'selected' : ''; ?>>Acer</option>
+            <option value="MSI" <?php echo $selectedBrand === 'MSI' ? 'selected' : ''; ?>>MSI</option>
           </select>
 
           <select id="sort-select" class="form-control" style="width:180px;height:38px;padding:0 10px;font-size:13px;">

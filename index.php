@@ -150,6 +150,7 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
         <a class="luxury-brand-chip" href="shop.php?brand=Lenovo">Lenovo</a>
         <a class="luxury-brand-chip" href="shop.php?brand=Asus">Asus</a>
         <a class="luxury-brand-chip" href="shop.php?brand=Acer">Acer</a>
+        <a class="luxury-brand-chip" href="shop.php?brand=MSI">MSI</a>
       </div>
     </div>
   </section>
