@@ -5,6 +5,18 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
 
 $selectedCat = isset($_GET['category']) ? $_GET['category'] : 'all';
 $selectedBrand = isset($_GET['brand']) ? $_GET['brand'] : 'all';
+
+if ($selectedCat !== 'all') {
+  $products = array_values(array_filter($products, function ($product) use ($selectedCat) {
+    return isset($product['category']) && $product['category'] === $selectedCat;
+  }));
+}
+
+if ($selectedBrand !== 'all') {
+  $products = array_values(array_filter($products, function ($product) use ($selectedBrand) {
+    return isset($product['brand']) && strcasecmp($product['brand'], $selectedBrand) === 0;
+  }));
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -99,13 +111,14 @@ $selectedBrand = isset($_GET['brand']) ? $_GET['brand'] : 'all';
 
         <div style="display:flex;gap:12px;align-items:center;">
           <select id="brand-filter-select" class="form-control" style="width:160px;height:38px;padding:0 10px;font-size:13px;">
-            <option value="all">All Brands</option>
-            <option value="Apple">Apple</option>
-            <option value="Dell">Dell</option>
-            <option value="HP">HP</option>
-            <option value="Lenovo">Lenovo</option>
-            <option value="Asus">Asus</option>
-            <option value="Acer">Acer</option>
+            <option value="all" <?php echo $selectedBrand === 'all' ? 'selected' : ''; ?>>All Brands</option>
+            <option value="Apple" <?php echo $selectedBrand === 'Apple' ? 'selected' : ''; ?>>Apple</option>
+            <option value="Dell" <?php echo $selectedBrand === 'Dell' ? 'selected' : ''; ?>>Dell</option>
+            <option value="HP" <?php echo $selectedBrand === 'HP' ? 'selected' : ''; ?>>HP</option>
+            <option value="Lenovo" <?php echo $selectedBrand === 'Lenovo' ? 'selected' : ''; ?>>Lenovo</option>
+            <option value="Asus" <?php echo $selectedBrand === 'Asus' ? 'selected' : ''; ?>>Asus</option>
+            <option value="Acer" <?php echo $selectedBrand === 'Acer' ? 'selected' : ''; ?>>Acer</option>
+            <option value="MSI" <?php echo $selectedBrand === 'MSI' ? 'selected' : ''; ?>>MSI</option>
           </select>
 
           <select id="sort-select" class="form-control" style="width:180px;height:38px;padding:0 10px;font-size:13px;">

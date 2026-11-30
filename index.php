@@ -139,6 +139,22 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
     </div>
   </section>
 
+  <!-- Luxury brand strip -->
+  <section class="luxury-brand-strip" aria-label="Certified laptop brands">
+    <div class="container luxury-brand-strip-inner">
+      <p class="luxury-brand-kicker">Certified brands</p>
+      <div class="luxury-brand-row">
+        <a class="luxury-brand-chip" href="shop.php?brand=Apple">Apple</a>
+        <a class="luxury-brand-chip" href="shop.php?brand=Dell">Dell</a>
+        <a class="luxury-brand-chip" href="shop.php?brand=HP">HP</a>
+        <a class="luxury-brand-chip" href="shop.php?brand=Lenovo">Lenovo</a>
+        <a class="luxury-brand-chip" href="shop.php?brand=Asus">Asus</a>
+        <a class="luxury-brand-chip" href="shop.php?brand=Acer">Acer</a>
+        <a class="luxury-brand-chip" href="shop.php?brand=MSI">MSI</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Our Services Grid (Matching nexcart.in) -->
   <section class="services-section">
     <div class="container">
