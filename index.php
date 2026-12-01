@@ -83,7 +83,6 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
     </div>
   </header>
 
-    <!-- 82235 - FREE ELECTIVE 4 | FREISM - 4B Showcase -->
   <section class="freism-showcase" id="freism-team">
     <div class="freism-bg-orb orb-1"></div>
     <div class="freism-bg-orb orb-2"></div>
@@ -164,7 +163,6 @@ $products = file_exists($productsFile) ? json_decode(file_get_contents($products
     </div>
   </section>
 
-    <!-- 82235 - FREE ELECTIVE 4 | FREISM - 4B Showcase -->
   <section class="freism-showcase" id="freism-team">
     <div class="freism-bg-orb orb-1"></div>
     <div class="freism-bg-orb orb-2"></div>
