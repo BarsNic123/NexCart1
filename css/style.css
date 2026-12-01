@@ -1952,3 +1952,265 @@ textarea.form-control {
   transform: translateY(0);
   opacity: 1;
 }
+
+/* ==========================================================================
+   82235 - FREE ELECTIVE 4 | FREISM - 4B LANDING PAGE SHOWCASE
+   ========================================================================== */
+
+.freism-showcase {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 48px;
+  background: linear-gradient(135deg, #0a0f1e 0%, #0f172a 50%, #0b2545 100%);
+  color: #ffffff;
+  border-bottom: 3px solid var(--accent-cyan);
+}
+
+.freism-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: freismFloat 8s ease-in-out infinite alternate;
+}
+
+.freism-bg-orb.orb-1 {
+  width: 340px;
+  height: 340px;
+  background: var(--primary);
+  top: -80px;
+  left: -60px;
+}
+
+.freism-bg-orb.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: var(--accent-cyan);
+  bottom: -90px;
+  right: -50px;
+  animation-delay: 2s;
+}
+
+@keyframes freismFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -25px) scale(1.12); }
+}
+
+.freism-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.freism-header {
+  margin-bottom: 36px;
+  animation: freismFadeUp 0.7s ease-out both;
+}
+
+.freism-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 191, 255, 0.14);
+  border: 1px solid rgba(0, 191, 255, 0.45);
+  color: var(--accent-cyan);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.freism-course-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.freism-section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  font-weight: 700;
+  color: #fbbf24;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.freism-divider {
+  width: 90px;
+  height: 4px;
+  margin: 0 auto 18px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--primary), var(--accent-cyan), #fbbf24);
+}
+
+.freism-members-heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.freism-subtitle {
+  font-size: 0.92rem;
+  color: #94a3b8;
+  margin-bottom: 0;
+}
+
+.freism-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1080px;
+  margin: 0 auto 32px;
+}
+
+.freism-member-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  padding: 26px 18px 22px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+  animation: freismFadeUp 0.8s ease-out both;
+}
+
+.freism-member-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 18px 40px rgba(0, 191, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.freism-member-card.popped {
+  animation: freismBounce 0.45s ease;
+  border-color: #fbbf24;
+}
+
+.member-avatar-ring {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  margin: 0 auto 16px;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent-cyan), #fbbf24);
+  transition: transform 0.35s ease;
+}
+
+.freism-member-card:hover .member-avatar-ring {
+  transform: rotate(4deg) scale(1.06);
+}
+
+.member-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #0f172a;
+  background-color: #1e293b;
+}
+
+.member-status-dot {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  background: var(--success);
+  border: 3px solid #0f172a;
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--success);
+}
+
+.member-number {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--accent-cyan);
+  margin-bottom: 4px;
+}
+
+.member-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.member-fun-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  background: rgba(0, 113, 227, 0.25);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.member-toast-msg {
+  margin-top: 10px;
+  margin-bottom: 0;
+  min-height: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fde047;
+  transition: opacity 0.25s ease;
+}
+
+.freism-actions {
+  margin-top: 8px;
+}
+
+.freism-hype-btn {
+  background: linear-gradient(90deg, #0071e3, #00bfff);
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 113, 227, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.freism-hype-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 191, 255, 0.45);
+}
+
+.freism-hype-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes freismFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes freismBounce {
+  0%, 100% { transform: translateY(-10px) scale(1.02); }
+  40%      { transform: translateY(-18px) scale(1.06); }
+  70%      { transform: translateY(-6px) scale(0.99); }
+}

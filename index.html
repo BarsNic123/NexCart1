@@ -76,6 +76,90 @@
       </div>
     </div>
   </header>
+  <!-- 82235 - FREE ELECTIVE 4 | FREISM - 4B Showcase -->
+  <section class="freism-showcase" id="freism-team">
+    <div class="freism-bg-orb orb-1"></div>
+    <div class="freism-bg-orb orb-2"></div>
+
+    <div class="container freism-container">
+      <div class="freism-header">
+        <span class="freism-pill-badge">
+          <i class="bi bi-cpu-fill"></i> FREISM - 4B • OFFICIAL DEPLOYMENT
+        </span>
+        <h1 class="freism-course-title">82235 - FREE ELECTIVE 4</h1>
+        <h2 class="freism-section-title">FREISM - 4B</h2>
+        <div class="freism-divider"></div>
+        <h3 class="freism-members-heading">GROUP MEMBERS</h3>
+        <p class="freism-subtitle">Click any member card for a fun status check! 🚀</p>
+      </div>
+
+      <div class="freism-members-grid">
+
+        <!-- Member 1: Nicole Ann Baring -->
+        <div class="freism-member-card" onclick="celebrateMember(this, 'Running on 98% iced coffee & 2% Wi-Fi ☕')">
+          <div class="member-avatar-ring">
+            <img src="images/nicole.jpg" alt="Nicole Ann Baring" class="member-photo"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Nicole+Ann+Baring&background=0071e3&color=fff&size=256'">
+            <span class="member-status-dot" title="Online"></span>
+          </div>
+          <span class="member-number">Member 1</span>
+          <h4 class="member-name">Nicole Ann Baring</h4>
+          <span class="member-fun-tag">⚡ Chief Code &amp; Coffee Officer</span>
+          <p class="member-toast-msg"></p>
+        </div>
+
+        <!-- Member 2: Joshua Gregory Mercado -->
+        <div class="freism-member-card" onclick="celebrateMember(this, 'It worked on my machine! 💻')">
+          <div class="member-avatar-ring">
+            <img src="images/joshua.jpg" alt="Joshua Gregory Mercado" class="member-photo"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Joshua+Gregory+Mercado&background=00bfff&color=fff&size=256'">
+            <span class="member-status-dot" title="Online"></span>
+          </div>
+          <span class="member-number">Member 2</span>
+          <h4 class="member-name">Joshua Gregory Mercado</h4>
+          <span class="member-fun-tag">🎨 CSS Alignment Wizard</span>
+          <p class="member-toast-msg"></p>
+        </div>
+
+        <!-- Member 3: Roxette Anne Samarinta -->
+        <div class="freism-member-card" onclick="celebrateMember(this, 'git push and pray 🙏')">
+          <div class="member-avatar-ring">
+            <img src="images/roxette.jpg" alt="Roxette Anne Samarinta" class="member-photo"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Roxette+Anne+Samarinta&background=6366f1&color=fff&size=256'">
+            <span class="member-status-dot" title="Online"></span>
+          </div>
+          <span class="member-number">Member 3</span>
+          <h4 class="member-name">Roxette Anne Samarinta</h4>
+          <span class="member-fun-tag">🐛 Certified Bug Squasher</span>
+          <p class="member-toast-msg"></p>
+        </div>
+
+        <!-- Member 4: Dane Antonie Undang -->
+        <div class="freism-member-card" onclick="celebrateMember(this, 'Deadline? More like adrenaline! ⚡')">
+          <div class="member-avatar-ring">
+            <img src="images/dane.jpg" alt="Dane Antonie Undang" class="member-photo"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Dane+Antonie+Undang&background=f97316&color=fff&size=256'">
+            <span class="member-status-dot" title="Online"></span>
+          </div>
+          <span class="member-number">Member 4</span>
+          <h4 class="member-name">Dane Antonie Undang</h4>
+          <span class="member-fun-tag">🚀 Deployment Captain</span>
+          <p class="member-toast-msg"></p>
+        </div>
+
+      </div>
+
+      <div class="freism-actions">
+        <button type="button" class="freism-hype-btn" onclick="triggerTeamHype()">
+          🎉 Boost FREISM - 4B Energy (<span id="hype-counter">100</span>%)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="alert alert-warning text-center fw-bold py-3 m-0 shadow-sm" style="background: linear-gradient(90deg, #ff9900, #ff5500); color: #fff; font-size: 1.1rem; border: none;">
+    🎉 SPECIAL OFFER: Get Up to 20% Extra Payout on MacBook Trade-ins This Week!
+  </div>
 
   <!-- Hero Slider Section -->
   <section class="hero-slider-section">
@@ -788,6 +872,31 @@
         `).join('');
       }
     });
+  </script>
+    <!-- FREISM - 4B Interactive Script -->
+  <script>
+    function celebrateMember(card, message) {
+      card.classList.remove('popped');
+      void card.offsetWidth;
+      card.classList.add('popped');
+      const msgEl = card.querySelector('.member-toast-msg');
+      if (msgEl) msgEl.textContent = message;
+    }
+
+    let freismHype = 100;
+    function triggerTeamHype() {
+      freismHype += 10;
+      const counter = document.getElementById('hype-counter');
+      if (counter) counter.textContent = freismHype;
+
+      document.querySelectorAll('.freism-member-card').forEach((card, i) => {
+        setTimeout(() => {
+          card.classList.remove('popped');
+          void card.offsetWidth;
+          card.classList.add('popped');
+        }, i * 100);
+      });
+    }
   </script>
 </body>
 </html>
