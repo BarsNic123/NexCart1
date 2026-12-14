@@ -167,17 +167,142 @@ function initMobileMenu() {
    ========================================================================== */
 let allLoadedProducts = [];
 
+const FALLBACK_PRODUCTS = [
+  {
+    id: "prod-1",
+    name: "Apple MacBook Air M1 (2020)",
+    brand: "Apple",
+    category: "macbooks",
+    processor: "Apple M1 8-Core",
+    ram: "8GB Unified Memory",
+    storage: "256GB NVMe SSD",
+    display: "13.3-inch Retina True Tone",
+    condition: "Superb (Grade A+)",
+    warranty: "1 Year Nexcart Warranty",
+    price: 48999,
+    original_price: 92900,
+    discount: "47% OFF",
+    rating: 4.9,
+    reviews_count: 142,
+    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80",
+    description: "Certified refurbished Apple MacBook Air M1 with up to 18 hours battery life and 1-Year Nexcart warranty."
+  },
+  {
+    id: "prod-2",
+    name: "Dell XPS 13 9310 InfinityEdge",
+    brand: "Dell",
+    category: "business",
+    processor: "Intel Core i7-1185G7 (11th Gen)",
+    ram: "16GB LPDDR4x",
+    storage: "512GB PCIe M.2 SSD",
+    display: "13.4-inch FHD+ 500 nits Anti-Glare",
+    condition: "Like New (Grade A)",
+    warranty: "1 Year Nexcart Warranty",
+    price: 54999,
+    original_price: 115000,
+    discount: "52% OFF",
+    rating: 4.8,
+    reviews_count: 98,
+    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&auto=format&fit=crop&q=80",
+    description: "Ultra-slim premium business ultrabook crafted from machined aluminum and carbon fiber."
+  },
+  {
+    id: "prod-3",
+    name: "Lenovo ThinkPad X1 Carbon Gen 9",
+    brand: "Lenovo",
+    category: "business",
+    processor: "Intel Core i7-1165G7",
+    ram: "16GB LPDDR4X",
+    storage: "512GB NVMe SSD",
+    display: "14.0-inch WUXGA IPS Low Power",
+    condition: "Superb (Grade A+)",
+    warranty: "1 Year Nexcart Warranty",
+    price: 59999,
+    original_price: 145000,
+    discount: "58% OFF",
+    rating: 4.9,
+    reviews_count: 112,
+    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=80",
+    description: "The gold standard of corporate and developer laptops with military-spec durability."
+  },
+  {
+    id: "prod-4",
+    name: "HP Pavilion 15 (2022)",
+    brand: "HP",
+    category: "budget",
+    processor: "AMD Ryzen 5 5500U (6 Cores / 12 Threads)",
+    ram: "8GB DDR4 (Upgradable)",
+    storage: "512GB NVMe SSD",
+    display: "15.6-inch Micro-Edge FHD IPS",
+    condition: "Excellent (Grade A)",
+    warranty: "6 Months Nexcart Warranty",
+    price: 31999,
+    original_price: 62000,
+    discount: "48% OFF",
+    rating: 4.7,
+    reviews_count: 87,
+    image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&auto=format&fit=crop&q=80",
+    description: "Versatile all-around laptop perfect for students, home office, and multimedia."
+  },
+  {
+    id: "prod-5",
+    name: "Lenovo Legion 5 Gaming Beast",
+    brand: "Lenovo",
+    category: "gaming",
+    processor: "AMD Ryzen 7 5800H (8 Cores) + RTX 3060 6GB",
+    ram: "16GB DDR4 3200MHz",
+    storage: "1TB NVMe PCIe SSD",
+    display: "15.6-inch 165Hz FHD 100% sRGB",
+    condition: "Superb (Grade A+)",
+    warranty: "1 Year Nexcart Warranty",
+    price: 74999,
+    original_price: 134000,
+    discount: "44% OFF",
+    rating: 4.9,
+    reviews_count: 165,
+    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&auto=format&fit=crop&q=80",
+    description: "High-performance powerhouse with RTX 3060 graphics and ultra-smooth 165Hz screen."
+  },
+  {
+    id: "prod-6",
+    name: "Acer Nitro 5 Gaming Laptop",
+    brand: "Acer",
+    category: "gaming",
+    processor: "Intel Core i5-12500H + RTX 3050 4GB",
+    ram: "16GB DDR4",
+    storage: "512GB Gen4 SSD",
+    display: "15.6-inch 144Hz IPS FHD",
+    condition: "Excellent (Grade A)",
+    warranty: "6 Months Nexcart Warranty",
+    price: 52999,
+    original_price: 89900,
+    discount: "41% OFF",
+    rating: 4.7,
+    reviews_count: 92,
+    image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&auto=format&fit=crop&q=80",
+    description: "Budget gaming laptop featuring 12th Gen Intel processor, NVIDIA RTX graphics, and 144Hz display."
+  }
+];
+
 async function loadProductsCache() {
   if (allLoadedProducts.length > 0) return allLoadedProducts;
   try {
     const res = await fetch('api/products.php');
     const json = await res.json();
-    if (json.success) {
+    if (json.success && json.data.length > 0) {
       allLoadedProducts = json.data;
+      return allLoadedProducts;
     }
-  } catch (e) {
-    console.error(e);
-  }
+  } catch (e) {}
+  try {
+    const res = await fetch('data/products.json');
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      allLoadedProducts = data;
+      return allLoadedProducts;
+    }
+  } catch (e) {}
+  allLoadedProducts = FALLBACK_PRODUCTS;
   return allLoadedProducts;
 }
 
