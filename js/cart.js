@@ -1,5 +1,5 @@
 /**
- * NexCart - Shopping Cart & Checkout Engine
+ * NexCart - Shopping Cart & Checkout Engine (PHP API + Offline Fallback)
  */
 
 let cart = JSON.parse(localStorage.getItem('nexcart_cart')) || [];
@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCartDrawer();
   updateCartBadge();
 
-  // If on cart/checkout page, render checkout list
   if (document.getElementById('checkout-items-table')) {
     renderCheckoutPage();
   }
@@ -92,7 +91,11 @@ function initCartUI() {
   toggleBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      openCartDrawer();
+      if (overlay && drawer) {
+        openCartDrawer();
+      } else {
+        location.href = typeof nexcartPage === 'function' ? nexcartPage('cart') : 'cart.html';
+      }
     });
   });
 
@@ -124,13 +127,15 @@ function renderCartDrawer() {
   const subtotalEl = document.getElementById('cart-drawer-subtotal');
   if (!body) return;
 
+  const shopLink = typeof nexcartPage === 'function' ? nexcartPage('shop') : 'shop.html';
+
   if (cart.length === 0) {
     body.innerHTML = `
       <div style="text-align:center;padding:40px 10px;color:#64748b;">
         <div style="font-size:40px;margin-bottom:12px;">🛒</div>
         <p style="font-weight:600;font-size:15px;">Your cart is empty</p>
         <p style="font-size:13px;margin-top:4px;">Explore our certified refurbished laptops.</p>
-        <a href="shop.php" class="btn-primary" style="margin-top:20px;font-size:13px;display:inline-block;" onclick="closeCartDrawer()">
+        <a href="${shopLink}" class="btn-primary" style="margin-top:20px;font-size:13px;display:inline-block;" onclick="closeCartDrawer()">
           Browse Refurbished Store
         </a>
       </div>
@@ -178,15 +183,18 @@ function renderCheckoutPage() {
 
   if (!tableBody) return;
 
+  const shopLink = typeof nexcartPage === 'function' ? nexcartPage('shop') : 'shop.html';
+
   if (cart.length === 0) {
     tableBody.innerHTML = `
       <tr>
         <td colspan="4" style="text-align:center;padding:40px;color:#64748b;">
-          Your cart is currently empty. <a href="shop.php" style="color:#0071e3;font-weight:700;">Continue Shopping</a>
+          Your cart is currently empty. <a href="${shopLink}" style="color:#0071e3;font-weight:700;">Continue Shopping</a>
         </td>
       </tr>
     `;
     if (subtotalEl) subtotalEl.innerText = '₱0';
+    if (discountEl) discountEl.innerText = '-₱0';
     if (totalEl) totalEl.innerText = '₱0';
     return;
   }
@@ -256,6 +264,9 @@ async function handleOrderCheckout(e) {
     return;
   }
 
+  const subtotal = cart.reduce((sum, i) => sum + i.price * (i.quantity || 1), 0);
+  const totalAmount = Math.max(0, subtotal - appliedDiscount);
+
   const payload = {
     customer_name: name,
     customer_email: email,
@@ -287,12 +298,43 @@ async function handleOrderCheckout(e) {
       showToast(result.message || 'Error processing order.', 'error');
     }
   } catch (err) {
-    console.error(err);
-    showToast('Network error during checkout.', 'error');
+    // Offline static fallback (no XAMPP/PHP required)
+    const orderId = 'NEX-ORD-' + Math.floor(1000 + Math.random() * 9000);
+    const now = typeof NexCartStore !== 'undefined' ? NexCartStore.nowString() : new Date().toLocaleString();
+    const newOrder = {
+      id: orderId,
+      timestamp: now,
+      customer_name: name,
+      customer_email: email,
+      customer_phone: phone,
+      shipping_address: address,
+      payment_method: payment,
+      items: JSON.parse(JSON.stringify(cart)),
+      subtotal,
+      shipping_fee: 0,
+      discount: appliedDiscount,
+      total_amount: totalAmount,
+      status: 'Order Confirmed',
+      timeline: [
+        { status: 'Order Placed & Confirmed', time: now, done: true },
+        { status: '50+ Point Quality Inspection', time: 'In progress', done: true },
+        { status: 'Packaging & Dispatch', time: 'Estimated in 24 hrs', done: false },
+        { status: 'Delivered to Doorstep', time: 'Estimated 2-3 business days', done: false }
+      ]
+    };
+    if (typeof NexCartStore !== 'undefined') {
+      const orders = NexCartStore.getOrders();
+      orders.unshift(newOrder);
+      NexCartStore.saveOrders(orders);
+    }
+    clearCart();
+    appliedDiscount = 0;
+    document.getElementById('order-checkout-form')?.reset();
+    showOrderSuccessModal({ success: true, order_id: orderId, total_amount: totalAmount });
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.innerText = 'Place Order (Pay on Delivery)';
+      btn.innerText = 'Place Order (Pay on Delivery) 🚀';
     }
   }
 }
@@ -301,6 +343,9 @@ function showOrderSuccessModal(data) {
   const modal = document.getElementById('order-success-modal');
   const body = document.getElementById('order-success-details');
   if (!modal || !body) return;
+
+  const trackLink = typeof nexcartPage === 'function' ? nexcartPage('track', `?q=${encodeURIComponent(data.order_id)}`) : `track.html?q=${encodeURIComponent(data.order_id)}`;
+  const shopLink = typeof nexcartPage === 'function' ? nexcartPage('shop') : 'shop.html';
 
   body.innerHTML = `
     <div style="text-align:center;padding:10px 0;">
@@ -328,10 +373,10 @@ function showOrderSuccessModal(data) {
       </div>
 
       <div style="display:flex;gap:12px;justify-content:center;">
-        <a href="track.php?q=${encodeURIComponent(data.order_id)}" class="btn-primary" style="font-size:14px;">
+        <a href="${trackLink}" class="btn-primary" style="font-size:14px;">
           Track Order Live
         </a>
-        <a href="shop.php" class="btn-secondary" style="color:#0f172a;border-color:#cbd5e1;font-size:14px;">
+        <a href="${shopLink}" class="btn-secondary" style="color:#0f172a;border-color:#cbd5e1;font-size:14px;">
           Continue Shopping
         </a>
       </div>

@@ -1,5 +1,5 @@
 /**
- * NexCart - Interactive Laptop Valuation Engine & Pickup Scheduler
+ * NexCart - Interactive Laptop Valuation Engine & Pickup Scheduler (PHP API + Offline Fallback)
  */
 
 let valuationState = {
@@ -39,7 +39,7 @@ function initValuationWizard() {
       const prop = btn.dataset.prop;
       const value = btn.dataset.val;
 
-      parent.querySelectorAll('.val-option').forEach(b => b.classList.remove('selected'));
+      parent.querySelectorAll(`.val-option[data-prop="${prop}"]`).forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
 
       valuationState[prop] = value;
@@ -69,6 +69,13 @@ function initValuationWizard() {
   if (bookingForm) {
     bookingForm.addEventListener('submit', handlePickupBooking);
   }
+  const confirmBtn = document.getElementById('btn-confirm-pickup');
+  if (confirmBtn) {
+    confirmBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      handlePickupBooking(e);
+    });
+  }
 
   // Pre-fill tomorrow's date
   const dateInput = document.getElementById('pickup_date');
@@ -77,6 +84,18 @@ function initValuationWizard() {
     tomorrow.setDate(tomorrow.getDate() + 1);
     dateInput.value = tomorrow.toISOString().split('T')[0];
     dateInput.min = tomorrow.toISOString().split('T')[0];
+  }
+
+  // Support ?brand= URL param (e.g. from Sell MacBook button)
+  const params = new URLSearchParams(window.location.search);
+  const preBrand = params.get('brand');
+  if (preBrand) {
+    const matchBtn = document.querySelector(`.val-option[data-prop="brand"][data-val="${preBrand}"]`);
+    if (matchBtn) {
+      matchBtn.closest('.options-grid').querySelectorAll('.val-option').forEach(b => b.classList.remove('selected'));
+      matchBtn.classList.add('selected');
+      valuationState.brand = preBrand;
+    }
   }
 
   recalculateQuote();
@@ -101,7 +120,6 @@ function selectBrandQuick(brandName) {
 function goToStep(stepNum) {
   valuationState.step = stepNum;
 
-  // Update step indicators
   document.querySelectorAll('.step-item').forEach((item, idx) => {
     const s = idx + 1;
     item.classList.remove('active', 'completed');
@@ -112,7 +130,6 @@ function goToStep(stepNum) {
     }
   });
 
-  // Show/Hide Step Content
   document.querySelectorAll('.wizard-step-pane').forEach(pane => {
     pane.style.display = 'none';
   });
@@ -129,24 +146,20 @@ function recalculateQuote() {
   const brandObj = BASE_PRICES[valuationState.brand] || BASE_PRICES['Other'];
   let base = brandObj[valuationState.processor] || 25000;
 
-  // RAM/Storage Multipliers
   if (valuationState.ram === '16GB' || valuationState.ram === '32GB') base += 5000;
   if (valuationState.storage === '512GB SSD') base += 3500;
   if (valuationState.storage === '1TB SSD') base += 7000;
 
-  // Condition Multipliers
   if (valuationState.condition === 'Flawless') base *= 1.0;
   else if (valuationState.condition === 'Good') base *= 0.88;
   else if (valuationState.condition === 'Average') base *= 0.72;
 
-  // Functional Multipliers
   if (valuationState.functional === 'Minor Defects') base *= 0.80;
   else if (valuationState.functional === 'Screen/Battery Issue') base *= 0.60;
 
   const finalQuote = Math.round(base / 100) * 100;
   valuationState.calculatedQuote = finalQuote;
 
-  // Update DOM displays
   const quoteDisplay = document.getElementById('live-quote-amount');
   if (quoteDisplay) {
     quoteDisplay.innerText = `₱${finalQuote.toLocaleString('en-PH')}`;
@@ -159,7 +172,7 @@ function recalculateQuote() {
 }
 
 async function handlePickupBooking(e) {
-  e.preventDefault();
+  if (e && e.preventDefault) e.preventDefault();
 
   const name = document.getElementById('cust_name').value.trim();
   const phone = document.getElementById('cust_phone').value.trim();
@@ -204,20 +217,46 @@ async function handlePickupBooking(e) {
     const result = await res.json();
 
     if (result.success) {
-      // Show confirmation modal
       showPickupConfirmation(result);
-      // Reset form
-      document.getElementById('pickup-booking-form').reset();
+      document.getElementById('pickup-booking-form')?.reset();
     } else {
       showToast(result.message || 'Error booking pickup. Please try again.', 'error');
     }
   } catch (err) {
-    console.error(err);
-    showToast('Network error while scheduling pickup.', 'error');
+    // Offline static fallback (no XAMPP/PHP required)
+    const ticketId = 'NEX-SELL-' + Math.floor(1000 + Math.random() * 9000);
+    const now = typeof NexCartStore !== 'undefined' ? NexCartStore.nowString() : new Date().toLocaleString();
+    const newSell = {
+      id: ticketId,
+      timestamp: now,
+      ...payload,
+      status: 'Pickup Scheduled',
+      timeline: [
+        { status: 'Request Received', time: now, done: true },
+        { status: 'Pickup Scheduled', time: `${date} (${slot})`, done: true },
+        { status: 'Quality Inspection', time: 'Pending', done: false },
+        { status: 'Instant Payment Dispatched', time: 'Pending', done: false }
+      ]
+    };
+    if (typeof NexCartStore !== 'undefined') {
+      const list = NexCartStore.getSellRequests();
+      list.unshift(newSell);
+      NexCartStore.saveSellRequests(list);
+    }
+    showPickupConfirmation({
+      success: true,
+      ticket_id: ticketId,
+      estimated_quote: payload.estimated_quote,
+      pickup_date: date,
+      pickup_slot: slot
+    });
+    document.getElementById('cust_name').value = '';
+    document.getElementById('cust_phone').value = '';
+    document.getElementById('cust_address').value = '';
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.innerText = 'Confirm Free Doorstep Pickup';
+      submitBtn.innerText = 'Confirm Free Doorstep Pickup 🚀';
     }
   }
 }
@@ -226,6 +265,8 @@ function showPickupConfirmation(data) {
   const modal = document.getElementById('pickup-success-modal');
   const body = document.getElementById('pickup-success-details');
   if (!modal || !body) return;
+
+  const trackLink = typeof nexcartPage === 'function' ? nexcartPage('track', `?q=${encodeURIComponent(data.ticket_id)}`) : `track.html?q=${encodeURIComponent(data.ticket_id)}`;
 
   body.innerHTML = `
     <div style="text-align:center;padding:10px 0;">
@@ -253,7 +294,7 @@ function showPickupConfirmation(data) {
       </div>
 
       <div style="display:flex;gap:12px;justify-content:center;">
-        <a href="track.php?q=${encodeURIComponent(data.ticket_id)}" class="btn-primary" style="font-size:14px;">
+        <a href="${trackLink}" class="btn-primary" style="font-size:14px;">
           Track Ticket Status
         </a>
         <button class="btn-secondary" onclick="closeModal('pickup-success-modal')" style="color:#0f172a;border-color:#cbd5e1;font-size:14px;">

@@ -1,5 +1,5 @@
 /**
- * NexCart - Order & Pickup Ticket Real-Time Tracker
+ * NexCart - Order & Pickup Ticket Real-Time Tracker (PHP API + Offline Fallback)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Check URL params for ?q=
   const urlParams = new URLSearchParams(window.location.search);
   const initialQ = urlParams.get('q');
   if (initialQ) {
@@ -33,45 +32,56 @@ async function performTracking(query) {
     </div>
   `;
 
+  let data = null;
+
   try {
     const res = await fetch(`api/track.php?q=${encodeURIComponent(query)}`);
-    const data = await res.json();
-
-    if (!data.success) {
-      container.innerHTML = `
-        <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:24px;border-radius:12px;text-align:center;">
-          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">No Records Found</h3>
-          <p style="font-size:14px;">${data.message}</p>
-        </div>
-      `;
-      return;
-    }
-
-    let html = '';
-
-    // Render Orders if found
-    if (data.orders && data.orders.length > 0) {
-      data.orders.forEach(order => {
-        html += renderOrderCard(order);
-      });
-    }
-
-    // Render Sells if found
-    if (data.sell_requests && data.sell_requests.length > 0) {
-      data.sell_requests.forEach(sell => {
-        html += renderSellCard(sell);
-      });
-    }
-
-    container.innerHTML = html;
+    data = await res.json();
   } catch (err) {
-    console.error(err);
+    // Offline static fallback using NexCartStore (localStorage + demo records)
+    const qLower = query.toLowerCase();
+    const allOrders = typeof NexCartStore !== 'undefined' ? NexCartStore.getOrders() : [];
+    const allSells = typeof NexCartStore !== 'undefined' ? NexCartStore.getSellRequests() : [];
+
+    const matchedOrders = allOrders.filter(o =>
+      (o.id || '').toLowerCase().includes(qLower) ||
+      (o.customer_phone || '').toLowerCase().includes(qLower) ||
+      (o.customer_name || '').toLowerCase().includes(qLower)
+    );
+    const matchedSells = allSells.filter(s =>
+      (s.id || '').toLowerCase().includes(qLower) ||
+      (s.customer_phone || '').toLowerCase().includes(qLower) ||
+      (s.customer_name || '').toLowerCase().includes(qLower)
+    );
+
+    if (matchedOrders.length > 0 || matchedSells.length > 0) {
+      data = { success: true, orders: matchedOrders, sell_requests: matchedSells };
+    } else {
+      data = {
+        success: false,
+        message: `No order or pickup ticket matched "${query}". Try sample IDs like NEX-ORD-1042 or NEX-SELL-8921.`
+      };
+    }
+  }
+
+  if (!data || !data.success) {
     container.innerHTML = `
-      <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:20px;border-radius:12px;text-align:center;">
-        Error connecting to tracking service. Please try again.
+      <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:24px;border-radius:12px;text-align:center;">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">No Records Found</h3>
+        <p style="font-size:14px;">${data?.message || 'Unable to find matching records.'}</p>
       </div>
     `;
+    return;
   }
+
+  let html = '';
+  if (data.orders && data.orders.length > 0) {
+    data.orders.forEach(order => { html += renderOrderCard(order); });
+  }
+  if (data.sell_requests && data.sell_requests.length > 0) {
+    data.sell_requests.forEach(sell => { html += renderSellCard(sell); });
+  }
+  container.innerHTML = html;
 }
 
 function renderOrderCard(order) {
